@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swarm Coordination Simulator</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            padding: 20px;
+            text-align: center;
+            background-color: #1f1f1f;
+            border-bottom: 2px solid #343434;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+            color: #66ccff;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #66ccff;
+            border-bottom: 2px solid #66ccff;
+            padding-bottom: 5px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .diagram {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        canvas {
+            display: block;
+            margin: 20px auto;
+            border: 1px solid #66ccff;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            color: #66ccff;
+        }
+
+        button {
+            background-color: #66ccff;
+            color: #121212;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 1em;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #5bb5e4;
+        }
+
+        input[type='number'], input[type='range'] {
+            margin-left: 10px;
+        }
+
+        .codespaces {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .codespaces button {
+            background-color: #34d058;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Swarm Coordination Simulator</h1>
+    </header>
+    <main>
+        <section>
+            <h2>Project Purpose</h2>
+            <p>
+                The Swarm Coordination Simulator explores the fascinating world of swarm robotics, demonstrating how decentralized decision-making principles enable agents to coordinate and achieve emergent collective behaviors. Use this tool to visualize dynamic interactions among agents and observe how individual rules shape group dynamics.
+            </p>
+        </section>
+
+        <section>
+            <h2>Architecture Overview</h2>
+            <div class="diagram">
+                <!-- Example SVG Diagram -->
+                <svg width="600" height="300" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="10" width="580" height="280" fill="#66ccff" opacity="0.1" />
+                    <text x="20" y="50" fill="#66ccff" font-size="18">Input Parameters</text>
+                    <circle cx="100" cy="150" r="50" fill="#5bb5e4" />
+                    <text x="100" y="155" fill="#121212" font-size="12" text-anchor="middle">Agents</text>
+
+                    <line x1="150" y1="150" x2="250" y2="150" stroke="#66ccff" stroke-width="2" marker-end="url(#arrow)" />
+                    <circle cx="300" cy="150" r="50" fill="#5bb5e4" />
+                    <text x="300" y="155" fill="#121212" font-size="12" text-anchor="middle">Simulation</text>
+
+                    <line x1="350" y1="150" x2="450" y2="150" stroke="#66ccff" stroke-width="2" marker-end="url(#arrow)" />
+                    <circle cx="500" cy="150" r="50" fill="#5bb5e4" />
+                    <text x="500" y="155" fill="#121212" font-size="12" text-anchor="middle">Visualization</text>
+
+                    <defs>
+                        <marker id="arrow" markerWidth="10" markerHeight="4" refX="5" refY="2" orient="auto">
+                            <path d="M0,0 L10,2 L0,4 Z" fill="#66ccff" />
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+        </section>
+
+        <section>
+            <h2>Algorithm Demonstration</h2>
+            <canvas id="algorithmCanvas" width="800" height="400"></canvas>
+            <div class="controls">
+                <label>Number of Agents: <input type="number" id="agentCount" value="50" min="10" max="500"> </label>
+                <label>Interaction Radius: <input type="range" id="interactionRadius" value="5" min="2" max="20"> ( <span id="radiusDisplay">5</span> )</label>
+                <button id="runSimulation">Run Simulation</button>
+            </div>
+        </section>
+
+        <section class="codespaces">
+            <h2>Run in Codespaces</h2>
+            <button onclick="window.location.href='https://github.com/codespaces/new?repo=username/swarm-coordination-simulator'">Launch in Codespaces</button>
+        </section>
+    </main>
+
+    <script>
+        const canvas = document.getElementById('algorithmCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const state = {
+            agentCount: 50,
+            interactionRadius: 5,
+        };
+
+        document.getElementById('agentCount').addEventListener('input', (e) => {
+            state.agentCount = +e.target.value;
+        });
+
+        document.getElementById('interactionRadius').addEventListener('input', (e) => {
+            state.interactionRadius = +e.target.value;
+            document.getElementById('radiusDisplay').textContent = state.interactionRadius;
+        });
+
+        document.getElementById('runSimulation').addEventListener('click', () => {
+            runSimulation();
+        });
+
+        function drawInitialFrame() {
+            ctx.fillStyle = '#121212';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#66ccff';
+            ctx.font = '20px Arial';
+            ctx.fillText('Click "Run Simulation" to start', canvas.width / 2 - 150, canvas.height / 2);
+        }
+
+        function runSimulation() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#121212';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#5bb5e4';
+
+            for (let i = 0; i < state.agentCount; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                ctx.beginPath();
+                ctx.arc(x, y, state.interactionRadius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        drawInitialFrame();
+    </script>
+</body>
+</html>
